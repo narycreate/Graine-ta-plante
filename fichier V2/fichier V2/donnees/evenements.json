@@ -1,0 +1,9 @@
+[
+    {"nom": "Pluie", "vie": 1, "eau": 5},
+    {"nom": "Soleil", "vie": 2, "paille": 5},
+    {"nom": "Orage", "vie": -4},
+    {"nom": "Orage", "vie": -3},
+    {"nom": "Temps calme", "vie": 0},
+    {"nom": "Temps calme", "vie": 0},
+    {"nom": "Temps calme", "vie": 0}
+]

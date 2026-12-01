@@ -1,0 +1,48 @@
+{
+    "taille_carte": 10,
+    "actions": [
+        "arroser l'arbre",
+        "donner du compost à l'arbre",
+        "batiment",
+        "finir la journee",
+        "abandonner la partie"
+    ],
+    "action_batiment": ["ameliorer un batiment",
+                   "remplir le composteur",
+                   "changer la position d'un batiment"
+                    ],
+    "arbre_depart": {
+        "bar_de_vie": 10,
+        "lvl": 1,
+        "jour": 1,
+        "eau_du_jour": 0,
+        "a_recu_eau": false,
+        "a_recu_compost": false,
+        "necessaire_lvl_up": {"eau": 5, "compost": 3}
+    },
+    "ressources_depart": {
+        "stamina": 100,
+        "eau": 10,
+        "compost": 15,
+        "paille": 10,
+        "bouse": 10,
+        "pommes": 0
+    },
+    "besoin_par_nv": {"eau": 5, "compost": 3},
+    "meteo": {
+        "limite_eau_jour": 10,
+        "penalite_exces_eau": {"bar_de_vie": -1},
+        "combinaisons": [
+            {
+                "evenements": ["pluie", "soleil"],
+                "message": "Pluie et soleil ensemble : l'arbre est ravi !",
+                "effets_arbre": {"bar_de_vie": 1}
+            }
+        ]
+    },
+    "composteur_depart": {
+        "en_cours": false,
+        "jours_restants": 0,
+        "compost_en_preparation": 0
+    }
+}

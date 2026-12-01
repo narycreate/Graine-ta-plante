@@ -1,0 +1,11 @@
+{
+  "bienvenue":"Bienvenue dans Graine Ta Plante!",
+  "but": "Le but du jeu est de faire grandir votre pommier magique jusqu'au niveau 20, et ce en le moins de jours possibles.\n Suivez ces étapes ci-dessous pour apprendre à jouer au jeu:",
+  "erreur": "Ce n'est pas l'étape prévue, suivez la consigne.",
+  "consigne_1": "Choisissez l'emplacement de tes batiments, ils vous aideront à gagner plus de ressources pour faire grandir votre arbre. Attention, chaque déplacement vous coûtera de la stamina",
+  "consigne_2": "Un arbre a besoin d'eau et d'engrais. Ce dernier est lui même composé de bouse et de paille\nEssayons d'arroser notre arbre",
+  "consigne_3": "Maintenant, versez un peu d'engrais tout droit sorti du compost",
+  "fin_journée": "Quand vous pensez avoir bien utilisé votre stamina, vous pouvez y mettre un terme.\n Passer complètement un tour vous fait gagner plus de ressources! Mais n'oubliez pas le but du jeu. ",
+  "letsgo": "Vous avez appris à utiliser les touches, vous êtes enfin prêt à commencer le jeu! Mais attention, votre arbre est fragile.\nIl faut trouver les bons ratios, ceux qui permettront sa croissance. "
+
+}

@@ -1,0 +1,50 @@
+[
+    {
+        "id": "puit",
+        "nom": "Puit",
+        "symbole": "P",
+        "taille": [3, 3],
+        "coordonnées": [-5,-5],
+        "cout": {},
+        "production": {},
+        "consommation": {},
+        "niveau": 1,
+        "prerequis": {}
+    },
+    {
+        "id": "champ",
+        "nom": "Champ",
+        "symbole": "F",
+        "taille": [4, 3],
+        "coordonnées":[-5,-5],
+        "cout": {},
+        "production": {},
+        "consommation": {},
+        "niveau": 1,
+        "prerequis": {}
+    },
+    {
+        "id": "composteur",
+        "nom": "Composteur",
+        "symbole": "C",
+        "taille": [3, 3],
+        "coordonnées":[-5,-5],
+        "cout": {},
+        "production": {},
+        "consommation": {},
+        "niveau": 1,
+        "prerequis": {}
+    },
+    {
+        "id": "enclos",
+        "nom": "Enclos",
+        "symbole": "E",
+        "taille": [3, 4],
+        "coordonnées":[-5,-5],
+        "cout": {},
+        "production": {},
+        "consommation": {},
+        "niveau": 1,
+        "prerequis": {}
+    }
+]
