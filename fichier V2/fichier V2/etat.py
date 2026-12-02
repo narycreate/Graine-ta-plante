@@ -1,4 +1,5 @@
 import json
+import random
 with open("donnees/batiments.json", "r", encoding="utf-8") as f:
     batiments = json.load(f)
 with open("donnees/config.json", "r", encoding="utf-8") as f:
@@ -32,8 +33,9 @@ for bat in batiments:
 dimensions["carte"] = config["taille_carte"]
 
 carte = {}
-
-
-
-
-
+obstacle = set()
+for i in range(4):
+    nombre1 = random.randint(0,9)
+    nombre2 = random.randint(0,9)
+    obstacle.add((nombre1, nombre2))
+    carte[(nombre1,nombre2)] =" && "

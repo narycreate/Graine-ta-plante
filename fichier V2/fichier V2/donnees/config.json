@@ -9,7 +9,8 @@
     ],
     "action_batiment": ["ameliorer un batiment",
                    "remplir le composteur",
-                   "changer la position d'un batiment"
+                   "changer la position d'un batiment",
+                   "retour"
                     ],
     "arbre_depart": {
         "bar_de_vie": 10,

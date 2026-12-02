@@ -1,11 +1,14 @@
 from interface import demander_entier, maps_terminal
-from etat import batiment_coordonne, lvl_bats, dimensions, carte, ressources, symboles
+from etat import batiment_coordonne, lvl_bats, dimensions, carte, ressources, symboles, obstacle
+
 
 def dico_carte():
     for nom, (x_dep, y_dep) in batiment_coordonne.items():
         for dy in range(dimensions[nom][1]):
             for dx in range(dimensions[nom][0]):
                 carte[(x_dep + dx, y_dep + dy)] = f" {nom[0].upper()}{lvl_bats[nom]} " if (dx == 0 and dy == 0) else " ## "
+    for i in obstacle:
+        carte[i] = " && "
 
 
 def cases_occupees(nom, x, y):
@@ -25,6 +28,8 @@ def verifier_placement(nom, x, y, deja_places):
                        f"et y entre 0 et {dimensions["carte"] - hauteur}.")
 
     nouvelles_cases = cases_occupees(nom, x, y)
+    if nouvelles_cases & obstacle:
+        return False, "votre batiment chevauche une pierre"
     for autre, coords in deja_places.items():
         if autre == nom:
             continue
@@ -58,11 +63,14 @@ def deplacer_bat():
     print("Quel bâtiment voulez-vous déplacer ? (Fais attention cela coûte de la stamina)")
     for i,nom in enumerate(batiment_coordonne.keys()):
         print(f"({i+1}) {nom} : {batiment_coordonne[nom]}")
-    print(f"({len(batiment_coordonne)+1}) réinisialiser toutes les positions")
+    print(f"({len(batiment_coordonne)+1}) réinitialiser toutes les positions")
 
+    print("0 pour annuler")
     choix = demander_entier("→ ")
-    while choix < 1 or choix > len(batiment_coordonne)+1:
-        choix = demander_entier("Numéro invalide, veuilliez-ressayer : ")
+    while choix!=0 and(choix < 1 or choix > len(batiment_coordonne)+1):
+        choix = demander_entier("Numéro invalide, veuilliez réessayer : ")
+    if choix==0:
+        return
     if choix == len(batiment_coordonne)+1:
         stamina_a_utilise = 0
         for i in batiment_coordonne.values():

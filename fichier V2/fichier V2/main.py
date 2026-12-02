@@ -5,7 +5,9 @@ from fin_de_journee import fin_de_journee
 from carte import placer_bat, deplacer_bat
 
 print(tuto["bienvenue"])
-reponse = input("Voulez-vous suivre le tutoriel ? (o/n) ")
+print('Voulez-vous suivre le tutoriel ? ')
+reponse = input("Si oui tapez 'o',si non tapez n'importe quelle autre touche du clavier")
+
 
 if reponse == "o":
     print(tuto["but"])
@@ -56,7 +58,7 @@ while arbre["bar_de_vie"] > 0:
     match y:
         case 1 : amelioration_batiment()
         case 2 :
-            choix = demander_entier("Combien de lots de 10 voulez-vous composter ? ")
+            choix = demander_entier("Combien de lots de 10 voulez-vous composter ? (0 pour annuler) ")
             lancer_compost(choix)
         case 3 : deplacer_bat()
 
@@ -69,3 +71,13 @@ if arbre["bar_de_vie"] <= 0:
 else:
     print("Vous avez give up! C'est pas bien")
 ### creer un batiment artefact qui donne un boost a un certain batiment et pour que le boost soit actif il fautpayaer un certain nombre de pommes
+
+print("voici votre score ")
+print("############## Voici votre score #################")
+print(f"nombre de jour: {arbre["jour"]}")
+for i in ressources.keys():
+    print(f"{i} : {ressources[i]}")
+    print("-----------------------------")
+for i in arbre[:3]:
+    print(f"{i} : {arbre[i]}")
+    print("-----------------------------")

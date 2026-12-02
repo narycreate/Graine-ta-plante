@@ -36,7 +36,7 @@ def amelioration_batiment():
     dico_carte()
 
 def arroser():
-    x  = demander_entier("Combien d'eau voulez-vous utiliser ?")
+    x  = demander_entier("Combien d'eau voulez-vous utiliser ?(0 pour annuler)")
     while x!=0 and condition_d_amelioration(x, ressources["eau"], ressources["stamina"], batiment_coordonne["puit"]):
         print("Vous n'avez pas assez d'eau ou de stamina")
         x = demander_entier("Veuillez réessayer (0 pour annuler): ")
@@ -51,10 +51,12 @@ def arroser():
     arbre["a_recu_eau"] = True
 
 def composter():
-    x  = demander_entier("Quelle quantité de compost voulez-vous utiliser?")
-    while condition_d_amelioration(x, ressources["compost"], ressources["stamina"], batiment_coordonne["composteur"]):
+    x  = demander_entier("Quelle quantité de compost voulez-vous utiliser? (0 pour annuler)")
+    while x!=0 and condition_d_amelioration(x, ressources["compost"], ressources["stamina"], batiment_coordonne["composteur"]):
         print("Vous n'avez pas assez de compost ou de stamina")
-        x = demander_entier(" Veuillez réessayer:")
+        x = demander_entier(" Veuillez réessayer (0 pour annuler):")
+    if x==0:
+        return
 
     ressources["compost"] -= x
     arbre["necessaire_lvl_up"]["compost"] -= x
@@ -64,15 +66,18 @@ def composter():
     arbre["a_recu_compost"] = True
 
 def lancer_compost(nombre_de_lots):
+    if nombre_de_lots == 0:
+        return
     distance_enclos = batiment_coordonne["enclos"][0]  +batiment_coordonne["enclos"][1]
     distance_champ = batiment_coordonne["champ"][0] +batiment_coordonne["champ"][1]
     if composteur["en_cours"]:
         print("Le composteur travaille déjà !")
         return
 
-    if nombre_de_lots <= 0:
+    if nombre_de_lots < 0:
         print("Il faut mettre au moins 1 lot.")
         return
+
 
     paille_requise = 10 * nombre_de_lots
     bouse_requise = 10 * nombre_de_lots

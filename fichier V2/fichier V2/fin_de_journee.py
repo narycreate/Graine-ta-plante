@@ -9,7 +9,7 @@ def production_ressources(batiment):
 
 
 def fin_de_journee():
-    print("\n la journée est finie ")
+    print("\n###################la journée est finie################### ")
     ressources["eau"] += production_ressources("puit")
     ressources["paille"] += production_ressources("champ")
     ressources["bouse"] += production_ressources("enclos")
@@ -37,8 +37,8 @@ def fin_de_journee():
     arbre["a_recu_eau"] = False
     arbre["a_recu_compost"] = False
     level_up()
-    print(f"[Jour {arbre['jour']}] PV : {arbre['bar_de_vie']} | niveau : {arbre['lvl']} ")
-    print(f"| besoin eau : {arbre['necessaire_lvl_up']['eau']} ")
+    print(f"[Jour {arbre['jour']}] PV : {arbre['bar_de_vie']} | niveau : {arbre['lvl']} ", end="")
+    print(f"| besoin eau : {arbre['necessaire_lvl_up']['eau']} ", end = "")
     print(f"| besoin compost : {arbre['necessaire_lvl_up']['compost']}")
-    ressources["stamina"]=100
+    ressources["stamina"] = 100
 #verifier si l'arbre a ete nourri et tout
